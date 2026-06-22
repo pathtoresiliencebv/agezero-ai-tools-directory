@@ -1,0 +1,696 @@
+import type { Tool } from "@/lib/types";
+
+// 28 extra curated open-source AI tools, added to round out the directory.
+// All entries follow the same Tool schema as src/data/tools.ts.
+
+export const toolsExtra: Tool[] = [
+  // ─────────────────── LLMs & Inference (extra)
+  {
+    slug: "koboldcpp",
+    name: "KoboldCpp",
+    tagline: "Eén-binary GGUF runner met ingebouwde UI.",
+    description:
+      "KoboldCpp is een self-contained binary die GGUF-modellen draait met een volledige UI, API endpoints en image generation support. Makkelijk te installeren en zeer configureerbaar.",
+    category: "llms-inference",
+    tags: ["self-hostable", "cpp", "gui", "beginner-friendly", "production-ready"],
+    githubUrl: "https://github.com/LostRuins/koboldcpp",
+    websiteUrl: "https://koboldai.org",
+    language: "C++",
+    license: "AGPL",
+    stars: 11,
+    features: [
+      "Eén-file binary, geen installatie",
+      "Ingebouwde web UI voor chat en roleplay",
+      "GGUF, GPTQ, EXL2 kwantisatie",
+      "Image generation (Stable Diffusion) ingebouwd",
+    ],
+    useCases: [
+      "Snel lokaal een LLM testen zonder setup",
+      "Roleplay / creative writing tools",
+    ],
+  },
+  {
+    slug: "llamafile",
+    name: "llamafile",
+    tagline: "Eén-file LLM distributie van Mozilla.",
+    description:
+      "llamafile bundelt llama.cpp en een model in één uitvoerbaar bestand. Download, maak executable, draaien — geen installatie, geen dependencies. Werkt op Linux, macOS en Windows.",
+    category: "llms-inference",
+    tags: ["self-hostable", "cpp", "beginner-friendly", "api"],
+    githubUrl: "https://github.com/Mozilla-Ocho/llamafile",
+    websiteUrl: "https://llamafile.ai",
+    language: "C++",
+    license: "Apache 2.0",
+    stars: 22,
+    features: [
+      "Eén-file distributie, geen dependencies",
+      "OpenAI-compatible API server",
+      "Cosmopolitan Libc voor cross-platform",
+      "Ondersteunt veel GGUF modellen",
+    ],
+    useCases: [
+      "Lokale LLM demo's zonder installatie",
+      "AI in air-gapped omgevingen",
+    ],
+  },
+  {
+    slug: "tgi",
+    name: "text-generation-inference",
+    tagline: "Productie LLM serving van Hugging Face.",
+    description:
+      "TGI is Hugging Face's high-performance serving stack voor LLMs. Met Rust core, tensor parallelism, continuous batching en OpenAI-compatible endpoints. Ontworpen voor schaal en productie.",
+    category: "llms-inference",
+    tags: ["python", "rust", "api", "production-ready", "self-hostable"],
+    githubUrl: "https://github.com/huggingface/text-generation-inference",
+    websiteUrl: "https://huggingface.co/docs/text-generation-inference",
+    language: "Python + Rust",
+    license: "Apache 2.0",
+    stars: 10,
+    features: [
+      "Tensor parallelism voor multi-GPU",
+      "Flash Attention en Paged Attention",
+      "OpenAI-compatible HTTP API",
+      "Streaming en token-level metrics",
+    ],
+    useCases: [
+      "Self-hosting Hugging Face modellen op schaal",
+      "Drop-in OpenAI replacement",
+    ],
+  },
+  {
+    slug: "xinference",
+    name: "Xinference",
+    tagline: "Eén-platform voor LLMs, embeddings, image en audio.",
+    description:
+      "Xinference is een krachtig en uniform platform om allerlei open modellen te draaien: chat LLMs, embedding modellen, image generation, audio en rerankers. Eén binary, één API.",
+    category: "llms-inference",
+    tags: ["python", "api", "self-hostable", "production-ready"],
+    githubUrl: "https://github.com/microsoft/xinference",
+    websiteUrl: "https://inference.readthedocs.io",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 7,
+    features: [
+      "LLM, embedding, rerank, image, audio modellen",
+      "GGML, GGUF, GPTQ, AWQ, MLX",
+      "Distributed inference cluster",
+      "Web UI voor beheer",
+    ],
+    useCases: [
+      "Multi-model productie deployments",
+      "On-prem AI platform voor teams",
+    ],
+  },
+  {
+    slug: "sglang",
+    name: "SGLang",
+    tagline: "Snelle LLM serving met gestructureerde generatie.",
+    description:
+      "SGLang is een high-performance LLM serving framework met sterke ondersteuning voor structured outputs, function calling en complexe prompting patterns. Vaak sneller dan vLLM op deze workloads.",
+    category: "llms-inference",
+    tags: ["python", "api", "production-ready", "self-hostable"],
+    githubUrl: "https://github.com/sgl-project/sglang",
+    websiteUrl: "https://sgl-project.github.io",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 11,
+    features: [
+      "RadixAttention voor hergebruik van KV cache",
+      "Structured outputs (JSON schema, regex)",
+      "Function calling en tool use",
+      "OpenAI-compatible API",
+    ],
+    useCases: [
+      "Structured data extraction op schaal",
+      "Agent backends met function calling",
+    ],
+  },
+
+  // ─────────────────── Code Assistants (extra)
+  {
+    slug: "cline",
+    name: "Cline",
+    tagline: "Autonome coding agent in VS Code.",
+    description:
+      "Cline is een VS Code extensie die als autonome agent functioneert: hij plant, schrijft code, voert commando's uit, gebruikt een browser en valideert zijn eigen werk. Werkt met elk LLM.",
+    category: "code-assistants",
+    tags: ["typescript", "self-hostable", "gui"],
+    githubUrl: "https://github.com/cline/cline",
+    websiteUrl: "https://cline.bot",
+    language: "TypeScript",
+    license: "Apache 2.0",
+    stars: 31,
+    features: [
+      "Autonome multi-step taken",
+      "Browser, terminal en file tools",
+      "Werkt met Claude, GPT, Gemini, lokale modellen",
+      "Open source en uitbreidbaar",
+    ],
+    useCases: [
+      "Geautomatiseerd refactoren",
+      "Prototypes bouwen op basis van issue",
+    ],
+  },
+  {
+    slug: "goose",
+    name: "Goose",
+    tagline: "Open source AI agent voor developers (Block).",
+    description:
+      "Goose is een AI agent van Block (Square) die code schrijft, commando's uitvoert, files bewerkt en zelfstandig acties onderneemt. Desktop app met shell, editor en browser integratie.",
+    category: "code-assistants",
+    tags: ["rust", "self-hostable", "desktop", "production-ready"],
+    githubUrl: "https://github.com/block/goose",
+    websiteUrl: "https://block.github.io/goose",
+    language: "Rust",
+    license: "Apache 2.0",
+    stars: 8,
+    features: [
+      "Autonome agent met plan-and-execute",
+      "Desktop en CLI interfaces",
+      "Eigen shell, editor en browser integratie",
+      "Werkt met elke LLM provider",
+    ],
+    useCases: [
+      "Code migraties automatiseren",
+      "Developer workflows op productie-niveau",
+    ],
+  },
+  {
+    slug: "plandex",
+    name: "Plandex",
+    tagline: "AI coding agent voor grote, multi-file changes.",
+    description:
+      "Plandex is een terminal-based AI agent specifiek ontworpen voor grote codebase-taken. Met versie-beheer van gegenereerde code en diff-based review.",
+    category: "code-assistants",
+    tags: ["cli", "self-hostable", "production-ready"],
+    githubUrl: "https://github.com/plandex-ai/plandex",
+    websiteUrl: "https://plandex.ai",
+    language: "Go",
+    license: "MIT",
+    stars: 12,
+    features: [
+      "Multi-file context management",
+      "Sandboxed code execution",
+      "Diff-based review van gegenereerde code",
+      "Model-agnostisch",
+    ],
+    useCases: [
+      "Grote refactor-taken in bestaande codebases",
+      "Cross-file feature implementaties",
+    ],
+  },
+
+  // ─────────────────── Image Generation (extra)
+  {
+    slug: "sd-next",
+    name: "SD.Next",
+    tagline: "Moderne fork van AUTOMATIC1111 met extra modellen.",
+    description:
+      "SD.Next is een actief onderhouden fork van de AUTOMATIC1111 Web UI met ondersteuning voor Stable Diffusion 1.5/2.x/SDXL, Flux, Lightning, Fooocus, en een groot aantal nieuwe features.",
+    category: "image-generation",
+    tags: ["self-hostable", "web-ui", "python", "production-ready"],
+    githubUrl: "https://github.com/vladmandic/automatic",
+    language: "Python",
+    license: "AGPL",
+    stars: 5,
+    features: [
+      "Ondersteunt SD 1.5/2.x/SDXL/Flux/LCM/Lightning",
+      "ControlNet, LoRA, IP-Adapter, AnimateDiff",
+      "Browser-based UI zonder installatie",
+      "Sterke performance optimalisaties",
+    ],
+    useCases: [
+      "Multi-model image generation in één UI",
+      "Research met nieuwste modellen",
+    ],
+  },
+  {
+    slug: "real-esrgan",
+    name: "Real-ESRGAN",
+    tagline: "Praktische image en video super-resolution.",
+    description:
+      "Real-ESRGAN van Tencent is een praktische image/video super-resolution tool met voorgetrainde modellen voor anime, fotografie en real-world content. Makkelijk te gebruiken met CLI en Python API.",
+    category: "image-generation",
+    tags: ["python", "cli", "self-hostable", "beginner-friendly"],
+    githubUrl: "https://github.com/xinntao/Real-ESRGAN",
+    websiteUrl: "https://realesrgan.github.io",
+    language: "Python",
+    license: "BSD-3",
+    stars: 28,
+    features: [
+      "Voorgetrainde modellen voor verschillende domeinen",
+      "Ondersteunt image én video",
+      "Python API en CLI",
+      "Sterke resultaten op real-world content",
+    ],
+    useCases: [
+      "Oude foto's opwaarderen",
+      "Video upscaling",
+      "Asset pipelines voor game/animation",
+    ],
+  },
+  {
+    slug: "aura-sr",
+    name: "Aura SR",
+    tagline: "Open source 4x image super-resolution.",
+    description:
+      "Aura SR is een compact, open source super-resolution model dat 4x upscale doet met sterke kwaliteit. Geoptimaliseerd voor snelheid en makkelijk te integreren.",
+    category: "image-generation",
+    tags: ["python", "api", "self-hostable", "beginner-friendly"],
+    githubUrl: "https://github.com/fal-ai/aura-sr",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 2,
+    features: [
+      "4x super-resolution in één model",
+      "Compact en snel",
+      "Makkelijke integratie",
+      "Sterke kwaliteit op diverse content",
+    ],
+    useCases: [
+      "Foto en asset upscaling",
+      "Voorbereiden voor print of display",
+    ],
+  },
+
+  // ─────────────────── Video Generation (extra)
+  {
+    slug: "cogvideox",
+    name: "CogVideoX",
+    tagline: "Text-to-video van Zhipu AI.",
+    description:
+      "CogVideoX is een familie van text-to-video modellen van Zhipu AI (THUDM), met varianten van 2B tot 5B parameters. Produceert korte, hoge-kwaliteit video's uit tekstprompts.",
+    category: "video-generation",
+    tags: ["python", "self-hostable", "api"],
+    githubUrl: "https://github.com/THUDM/CogVideo",
+    websiteUrl: "https://cogvideox.org",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 11,
+    features: [
+      "Text-to-video 2B/5B parameters",
+      "Image-to-video mogelijkheden",
+      "Diffusers integratie",
+      "Sterke prompt volgzaamheid",
+    ],
+    useCases: [
+      "Korte marketingvideo's",
+      "Visuele prototyping",
+    ],
+  },
+  {
+    slug: "mochi",
+    name: "Mochi",
+    tagline: "Open source HD video generation (Genmo).",
+    description:
+      "Mochi is Genmo's open source text-to-video model met hoge resolutie en sterke motion. Bekend om vloeiende, realistische animaties uit natuurlijke taal prompts.",
+    category: "video-generation",
+    tags: ["python", "self-hostable", "api"],
+    githubUrl: "https://github.com/genmoai/mochi",
+    websiteUrl: "https://mochi.genmo.ai",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 6,
+    features: [
+      "HD text-to-video",
+      "Sterke motion en physics",
+      "Asymmetric transformer architectuur",
+      "Commercieel toegestane licentie",
+    ],
+    useCases: [
+      "Cinematographic prototyping",
+      "Creatieve video experimenten",
+    ],
+  },
+
+  // ─────────────────── Audio & Voice (extra)
+  {
+    slug: "faster-whisper",
+    name: "Faster-Whisper",
+    tagline: "Whisper met CTranslate2 voor 4x speedup.",
+    description:
+      "Faster-Whisper is een drop-in vervanger voor OpenAI Whisper met CTranslate2, dat tot 4x sneller is en minder geheugen gebruikt. Zelfde nauwkeurigheid, andere runtime.",
+    category: "audio-voice",
+    tags: ["python", "self-hostable", "api", "production-ready"],
+    githubUrl: "https://github.com/SYSTRAN/faster-whisper",
+    language: "Python",
+    license: "MIT",
+    stars: 12,
+    features: [
+      "4x sneller dan OpenAI Whisper",
+      "Lager geheugenverbruik",
+      "Word-level timestamps",
+      "Quantization (int8, float16)",
+    ],
+    useCases: [
+      "Real-time transcription",
+      "Batch processing van podcasts",
+    ],
+  },
+  {
+    slug: "piper-tts",
+    name: "Piper",
+    tagline: "Snelle, lokale neural text-to-speech.",
+    description:
+      "Piper is een snelle, lokale neural TTS engine van Rhasspy, geoptimaliseerd voor Raspberry Pi en consumenten-hardware. Ondersteunt veel talen en stemmen.",
+    category: "audio-voice",
+    tags: ["cpp", "self-hostable", "production-ready", "beginner-friendly"],
+    githubUrl: "https://github.com/rhasspy/piper",
+    websiteUrl: "https://rhasspy.github.io/piper",
+    language: "C++ + Python",
+    license: "MIT",
+    stars: 7,
+    features: [
+      "Real-time op Raspberry Pi",
+      "100+ voorgetrainde stemmen",
+      "30+ talen",
+      "Eenvoudige CLI en Python API",
+    ],
+    useCases: [
+      "Assistive tech / accessibility",
+      "IoT en embedded voice",
+    ],
+  },
+  {
+    slug: "gpt-sovits",
+    name: "GPT-SoVITS",
+    tagline: "Voice cloning met minimale training data.",
+    description:
+      "GPT-SoVITS combineert GPT en SoVITS voor hoge-kwaliteit voice cloning met zeer weinig training data (seconden aan audio). Populair in de Chinese en Japanse AI stem community.",
+    category: "audio-voice",
+    tags: ["python", "self-hostable"],
+    githubUrl: "https://github.com/RVC-Boss/GPT-SoVITS",
+    websiteUrl: "https://gptsovits.com",
+    language: "Python",
+    license: "MIT",
+    stars: 36,
+    features: [
+      "Voice cloning met ~5 seconden audio",
+      "Cross-lingual cloning",
+      "Web UI en CLI",
+      "Sterke community",
+    ],
+    useCases: [
+      "AI cover songs",
+      "Custom stemmen voor productie",
+    ],
+  },
+
+  // ─────────────────── RAG & Frameworks (extra)
+  {
+    slug: "dspy",
+    name: "DSPy",
+    tagline: "Programmeerbare LLM pipelines met optimalisatie.",
+    description:
+      "DSPy is een framework van Stanford NLP om LLM pipelines te programmeren in plaats van prompt-engineeren. Het compileert en optimaliseert automatisch je prompts en weights.",
+    category: "rag-frameworks",
+    tags: ["python", "api", "production-ready"],
+    githubUrl: "https://github.com/stanfordnlp/dspy",
+    websiteUrl: "https://dspy-docs.vercel.app",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 19,
+    features: [
+      "Programmatic LLM pipelines",
+      "Automatische prompt optimalisatie",
+      "BootstrapFewShot, MIPRO, GEPA optimizers",
+      "Ingebouwde RAG modules",
+    ],
+    useCases: [
+      "Productie LLM pipelines zonder handmatig prompt-tunen",
+      "RAG systemen met self-improvement",
+    ],
+  },
+  {
+    slug: "perplexica",
+    name: "Perplexica",
+    tagline: "Open source AI search engine.",
+    description:
+      "Perplexica is een open source AI-powered search engine met focus-modussen, source filtering, en citations. Zelfgehoste Perplexity-alternatief.",
+    category: "rag-frameworks",
+    tags: ["typescript", "self-hostable", "web-ui", "docker", "beginner-friendly"],
+    githubUrl: "https://github.com/ItzCrazyKns/Perplexica",
+    websiteUrl: "https://perplexica.ai",
+    language: "TypeScript",
+    license: "MIT",
+    stars: 21,
+    features: [
+      "AI search met sources en citations",
+      "Focus modes (web, academic, YouTube, Reddit, etc.)",
+      "Lokaliseerbaar met Ollama of andere LLM",
+      "Web UI en Docker setup",
+    ],
+    useCases: [
+      "Self-hosted research tool",
+      "Privacy-vriendelijke zoekervaring",
+    ],
+  },
+  {
+    slug: "anythingllm",
+    name: "AnythingLLM",
+    tagline: "Alles-in-één AI desktop app met RAG.",
+    description:
+      "AnythingLLM (Mintplex Labs) bundelt RAG, agents en multi-LLM support in één desktop app. Drag-and-drop documents, workspaces, en volledig self-hostable.",
+    category: "rag-frameworks",
+    tags: ["typescript", "desktop", "self-hostable", "beginner-friendly", "production-ready"],
+    githubUrl: "https://github.com/Mintplex-Labs/anything-llm",
+    websiteUrl: "https://anythingllm.com",
+    language: "JavaScript",
+    license: "MIT",
+    stars: 32,
+    features: [
+      "Drag-and-drop document upload",
+      "Workspaces en multi-user",
+      "RAG, agents, web scraping inbegrepen",
+      "Ondersteunt alle grote LLMs en vector DBs",
+    ],
+    useCases: [
+      "Persoonlijke knowledge base",
+      "Team-gedeelde RAG workspaces",
+    ],
+  },
+
+  // ─────────────────── AI Agents (extra)
+  {
+    slug: "metagpt",
+    name: "MetaGPT",
+    tagline: "Multi-agent software bedrijf in een doos.",
+    description:
+      "MetaGPT is een multi-agent framework dat de rollen van een softwarebedrijf simuleert (Product Manager, Architect, Engineer, QA). Produceert user stories, ontwerp, code en tests.",
+    category: "ai-agents",
+    tags: ["python", "api", "production-ready"],
+    githubUrl: "https://github.com/geekan/MetaGPT",
+    websiteUrl: "https://mgx.dev",
+    language: "Python",
+    license: "MIT",
+    stars: 43,
+    features: [
+      "Multi-agent software development simulatie",
+      "SOPs (Standard Operating Procedures) per rol",
+      "Produceert PRD, design, code, tests",
+      "Ondersteunt diverse LLMs",
+    ],
+    useCases: [
+      "Automatisch MVP bouwen op specificatie",
+      "Onderwijs: laten zien hoe softwarebedrijven werken",
+    ],
+  },
+  {
+    slug: "smolagents",
+    name: "smolagents",
+    tagline: "Minimale Hugging Face agent library.",
+    description:
+      "smolagents is een minimalistische agent library van Hugging Face. Code-executing agents in ~1000 regels code, met sterke focus op eenvoud en leesbaarheid.",
+    category: "ai-agents",
+    tags: ["python", "api", "beginner-friendly"],
+    githubUrl: "https://github.com/huggingface/smolagents",
+    websiteUrl: "https://huggingface.co/docs/smolagents",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 18,
+    features: [
+      "Code-executing agents",
+      "Tool use en planning",
+      "Hub integratie",
+      "Eenvoudig en uitbreidbaar",
+    ],
+    useCases: [
+      "Leren hoe agents werken",
+      "Snel experimenteren",
+    ],
+  },
+  {
+    slug: "letta",
+    name: "Letta",
+    tagline: "Stateful agents met long-term memory.",
+    description:
+      "Letta (voorheen MemGPT) is een framework voor stateful agents met long-term memory via een virtual context management systeem. Productie-klaar en schaalbaar.",
+    category: "ai-agents",
+    tags: ["python", "api", "production-ready", "self-hostable"],
+    githubUrl: "https://github.com/letta-ai/letta",
+    websiteUrl: "https://letta.com",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 13,
+    features: [
+      "Long-term memory via context management",
+      "Sleuth mode voor research en debugging",
+      "REST API en client libraries",
+      "Zelf-hostbaar met Docker",
+    ],
+    useCases: [
+      "Langlopende persoonlijke assistenten",
+      "Multi-session chatbots met memory",
+    ],
+  },
+
+  // ─────────────────── Vector Databases (extra)
+  {
+    slug: "pgvector",
+    name: "pgvector",
+    tagline: "Vector search in je bestaande PostgreSQL.",
+    description:
+      "pgvector is een open source PostgreSQL extensie voor het opslaan en zoeken van vector embeddings. Ideaal als je al Postgres gebruikt — geen aparte database nodig.",
+    category: "vector-databases",
+    tags: ["self-hostable", "api", "production-ready", "beginner-friendly"],
+    githubUrl: "https://github.com/pgvector/pgvector",
+    websiteUrl: "https://github.com/pgvector/pgvector",
+    language: "C",
+    license: "PostgreSQL",
+    stars: 13,
+    features: [
+      "Werkt met bestaande PostgreSQL installaties",
+      "Exact en approximate nearest neighbor",
+      "HNSW en IVF indexes",
+      "Ondersteunt ACID en joins",
+    ],
+    useCases: [
+      "RAG zonder extra infra",
+      "Hybrid relational + vector queries",
+    ],
+  },
+
+  // ─────────────────── Fine-tuning (extra)
+  {
+    slug: "deepspeed",
+    name: "DeepSpeed",
+    tagline: "Microsoft's deep learning optimization library.",
+    description:
+      "DeepSpeed maakt het mogelijk om enorme modellen te trainen op beperkte hardware via ZeRO, 3D parallelism, ZeRO-Infinity en andere optimalisaties. Kernel achter veel LLM training runs.",
+    category: "fine-tuning",
+    tags: ["python", "production-ready"],
+    githubUrl: "https://github.com/deepspeedai/DeepSpeed",
+    websiteUrl: "https://www.deepspeed.ai",
+    language: "Python + CUDA",
+    license: "Apache 2.0",
+    stars: 36,
+    features: [
+      "ZeRO optimizer states (1/2/3)",
+      "3D parallelism (data, model, pipeline)",
+      "ZeRO-Infinity voor offloading",
+      "Integratie met Hugging Face",
+    ],
+    useCases: [
+      "Training van grote LLM modellen",
+      "Inference optimalisatie",
+    ],
+  },
+  {
+    slug: "peft",
+    name: "PEFT",
+    tagline: "Parameter-Efficient Fine-Tuning van Hugging Face.",
+    description:
+      "PEFT biedt methodes als LoRA, QLoRA, IA³ en adapters om modellen efficiënt te fine-tunen met een fractie van de parameters. Onmisbaar voor LLM customization.",
+    category: "fine-tuning",
+    tags: ["python", "production-ready", "self-hostable"],
+    githubUrl: "https://github.com/huggingface/peft",
+    websiteUrl: "https://huggingface.co/docs/peft",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 18,
+    features: [
+      "LoRA, QLoRA, IA³, Prefix Tuning",
+      "Compatibel met Transformers, Diffusers, Accelerate",
+      "Adapter sharing via Hub",
+      "Multi-adapter composition",
+    ],
+    useCases: [
+      "Lichtgewicht fine-tuning op consumenten-GPU",
+      "Multi-tenant model customization",
+    ],
+  },
+
+  // ─────────────────── Multimodal (extra)
+  {
+    slug: "florence-2",
+    name: "Florence-2",
+    tagline: "Microsoft's unified vision foundation model.",
+    description:
+      "Florence-2 is een compact maar krachtig vision foundation model van Microsoft voor captioning, object detection, segmentation en OCR. Eén model, meerdere taken.",
+    category: "multimodal",
+    tags: ["python", "self-hostable", "api", "production-ready"],
+    githubUrl: "https://github.com/microsoft/Florence",
+    websiteUrl: "https://florence-vl.github.io",
+    language: "Python",
+    license: "MIT",
+    stars: 6,
+    features: [
+      "Caption, detection, segmentation, OCR",
+      "Zero-shot transfer naar nieuwe taken",
+      "Compacte modellen (0.2B, 0.7B)",
+      "Sterke resultaten op diverse benchmarks",
+    ],
+    useCases: [
+      "Document understanding",
+      "Visuele data labeling",
+    ],
+  },
+  {
+    slug: "qwen-vl",
+    name: "Qwen-VL",
+    tagline: "Sterke open vision-language model familie.",
+    description:
+      "Qwen-VL is Alibaba's familie van vision-language modellen, met varianten voor chat, document understanding en visuele agents. Sterk op meerdere talen.",
+    category: "multimodal",
+    tags: ["python", "self-hostable", "api", "production-ready"],
+    githubUrl: "https://github.com/QwenLM/Qwen-VL",
+    websiteUrl: "https://qwenlm.github.io",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 5,
+    features: [
+      "Image, video en document input",
+      "Multi-lingual (Engels, Chinees, ...)",
+      "Sterke OCR en grounding",
+      "Open weights",
+    ],
+    useCases: [
+      "Visuele Q&A systemen",
+      "Internationale documentverwerking",
+    ],
+  },
+  {
+    slug: "cogvlm",
+    name: "CogVLM",
+    tagline: "Krachtig open visual language model.",
+    description:
+      "CogVLM van Zhipu AI is een familie van sterke open vision-language modellen met een visual expert module. Goede performance op visuele redenering en OCR.",
+    category: "multimodal",
+    tags: ["python", "self-hostable", "api"],
+    githubUrl: "https://github.com/THUDM/CogVLM",
+    websiteUrl: "https://cogvlm.org",
+    language: "Python",
+    license: "Apache 2.0",
+    stars: 6,
+    features: [
+      "Visual expert architectuur",
+      "Sterke OCR en grounding",
+      "Image en video understanding",
+      "Open weights",
+    ],
+    useCases: [
+      "Sterke visuele Q&A",
+      "Visuele content analysis",
+    ],
+  },
+];

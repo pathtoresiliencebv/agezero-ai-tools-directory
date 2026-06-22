@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0d12;
+  --foreground: #e6e7ea;
+  --muted: #8a8f9b;
+  --card: #12141b;
+  --card-hover: #181b24;
+  --border: #232733;
+  --accent: #7c5cff;
+  --accent-2: #34d399;
+  --accent-3: #f59e0b;
+  --accent-4: #f472b6;
+  --accent-5: #38bdf8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-accent-4: var(--accent-4);
+  --color-accent-5: var(--accent-5);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+  color: white;
+}
+
+/* Subtle ambient gradient in the page background */
+.bg-grid {
+  background-image:
+    radial-gradient(
+      1200px 600px at 10% -10%,
+      color-mix(in oklab, var(--accent) 18%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 100% 0%,
+      color-mix(in oklab, var(--accent-5) 14%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      1000px 700px at 50% 100%,
+      color-mix(in oklab, var(--accent-2) 10%, transparent),
+      transparent 60%
+    );
+}
+
+/* Card with subtle border + hover lift */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+.card:hover {
+  background: var(--card-hover);
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
+  transform: translateY(-2px);
+}
+
+/* Pill / chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+  white-space: nowrap;
+}
+.chip-accent {
+  background: color-mix(in oklab, var(--accent) 18%, transparent);
+  color: color-mix(in oklab, var(--accent) 60%, white);
+  border-color: color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+/* Gradient text helper */
+.text-gradient {
+  background: linear-gradient(
+    120deg,
+    var(--accent) 0%,
+    var(--accent-5) 50%,
+    var(--accent-4) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
